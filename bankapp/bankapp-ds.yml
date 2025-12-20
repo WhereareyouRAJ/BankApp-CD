@@ -1,13 +1,12 @@
-
----
-# Java Application Deployment
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: bankapp
+  name: bankapp          # deployment name
+  namespace: webapps               # change if needed
+  labels:
+    app: bankapp
 spec:
-  replicas: 2
-  revisionHistoryLimit: 1
+  replicas: 1                     # number of pods
   selector:
     matchLabels:
       app: bankapp
@@ -17,18 +16,45 @@ spec:
         app: bankapp
     spec:
       containers:
-      - name: bankapp
-        image: rajsingh8826/bankapp:v14
-        ports:
-        - containerPort: 8080
-        env:
-        - name: SPRING_DATASOURCE_URL
-          value: jdbc:mysql://mysql-service:3306/bankappdb?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-        - name: SPRING_DATASOURCE_USERNAME
-          value: root
-        - name: SPRING_DATASOURCE_PASSWORD
-          value: Test@123
----
+        - name: bankapp-container      # container name
+          image: "rajsingh8826/bankapp:${IMAGE_TAG}"  # docker image
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080               # app port
+
+          env:                                   # environment variables
+            - name: SPRING_DATASOURCE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: bankapp-config
+                  key: SPRING_DATASOURCE_URL
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: bankapp-config
+                  key: SPRING_DATASOURCE_USERNAME
+
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-secret
+                  key: MYSQL_PASSWORD
+                 
+
+          livenessProbe:                          # pod health check
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 10
+
+          readinessProbe:                         # traffic ready check
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5
+--- 
 # Bank Application Service
 apiVersion: v1
 kind: Service
