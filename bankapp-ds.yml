@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: bankapp-container      # container name
-          image: "rajsingh8826/bankapp:v36
+          image: "rajsingh8826/bankapp:v36"
           imagePullPolicy: Always
           ports:
             - containerPort: 8080               # app port
@@ -57,6 +57,7 @@ spec:
   selector:
 
     app: bankapp
+
 
 
 
