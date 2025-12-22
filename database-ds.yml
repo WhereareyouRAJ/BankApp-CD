@@ -32,7 +32,6 @@ spec:
               key: MYSQL_DATABASE
         ports:
         - containerPort: 3306
-        command: ["--default-authentication-plugin=mysql_native_password"]  
   
 ---
 # MySQL Service
@@ -46,6 +45,7 @@ spec:
   - port: 3306
   selector:
     app: mysql
+
 
 
 
