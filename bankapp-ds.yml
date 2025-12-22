@@ -41,19 +41,7 @@ spec:
                   key: MYSQL_PASSWORD
                  
 
-          livenessProbe:                          # pod health check
-            httpGet:
-              path: /health
-              port: 8080
-            initialDelaySeconds: 30
-            periodSeconds: 10
 
-          readinessProbe:                         # traffic ready check
-            httpGet:
-              path: /health
-              port: 8080
-            initialDelaySeconds: 10
-            periodSeconds: 5
 --- 
 # Bank Application Service
 apiVersion: v1
@@ -69,5 +57,6 @@ spec:
   selector:
 
     app: bankapp
+
 
 
