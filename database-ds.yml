@@ -4,6 +4,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: mysql
+  namespace: webapps
 spec:
   selector:
     matchLabels:
@@ -31,19 +32,20 @@ spec:
               key: MYSQL_DATABASE
         ports:
         - containerPort: 3306
-          name: mysql
-        args:
-          - "--default-authentication-plugin=mysql_native_password"
+          
+  
 ---
 # MySQL Service
 apiVersion: v1
 kind: Service
 metadata:
   name: mysql-service
+  namespace: webapps
 spec:
   ports:
   - port: 3306
   selector:
     app: mysql
+
 
 
