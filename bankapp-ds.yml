@@ -60,7 +60,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: bankapp-service
-    namespace: webapps
+  namespace: webapps
 spec:
   type: LoadBalancer
   ports:
@@ -69,4 +69,5 @@ spec:
   selector:
 
     app: bankapp
+
 
