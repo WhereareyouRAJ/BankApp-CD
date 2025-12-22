@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: bankapp-container      # container name
-          image: "rajsingh8826/bankapp:${IMAGE_TAG}"  # docker image
+          image: "rajsingh8826/bankapp:v${BUILD_NUMBER}"  # docker image
           imagePullPolicy: Always
           ports:
             - containerPort: 8080               # app port
@@ -66,4 +66,5 @@ spec:
   - port: 80
     targetPort: 8080
   selector:
+
     app: bankapp
